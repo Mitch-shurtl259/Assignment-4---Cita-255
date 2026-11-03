@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:QuestLog"
+             x:Class="QuestLog.MainPage"
+             Title="Quest Log">
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto,Auto,Auto,Auto" 
+        Padding="24" 
+        RowSpacing="14">
+
+        <Label Grid.Row="0" 
+             x:Name="CountLabel" 
+             FontSize="14" 
+             TextColor="Gray" />
+        
+       
+
+
+            <Border Grid.Row="1" Stroke="LightGray" StrokeThickness="1" Padding="4">
+
+            <!-- ================================================================= 
+                TODO 4 
+ 
+                Add the attribute to the CollectionView below: 
+ 
+                "Quests" is a STRING here. The compiler never checks it, so a 
+                typo gives you an empty list and no error at all. It has to 
+                match the property name in the code-behind exactly. 
+                ================================================================= -->
+
+            <CollectionView ItemsSource="{Binding Quests}">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+
+
+                        <local:QuestCard/>
+
+
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <Label Text="No quests yet." 
+                         FontSize="16" TextColor="Gray" 
+                         HorizontalOptions="Center" VerticalOptions="Center" />
+                </CollectionView.EmptyView>
+
+            </CollectionView>
+        </Border>
+        <Entry x:Name="QuestEntry" 
+                 Grid.Row="2" 
+                 Placeholder="Enter a quest" />
+        <Entry x:Name="GiverEntry" 
+                Grid.Row="3"
+                 Placeholder="Enter the quest giver" />
+        <Entry x:Name="RewardEntry" 
+                Grid.Row="4"
+                Placeholder="Enter the reward" />
+        <Label x:Name="ErrorLabel" 
+               Grid.Row="5"/>
+
+
+        <Button Grid.Row="6" 
+              Text="Accept a quest" 
+              Clicked="OnAddClicked" />
+
+        <Button Grid.Row="7" 
+              Text="Remove Last Quest" 
+              Clicked="OnRemoveClicked"/>
+
+
+    </Grid>
+
+</ContentPage>
